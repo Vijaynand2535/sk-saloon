@@ -1,0 +1,41 @@
+<div class="mobile-bar">
+  <a class="brand" href="#home" (click)="navigateTo('home')" aria-label="SK Unisex Saloon home">
+    <img class="brand-logo" src="/logo.png" alt="SK Unisex Saloon" />
+    <span class="brand-name">SK <b>UNISEX SALOON</b></span>
+  </a>
+  <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="site-sidebar" aria-label="Toggle sidebar">
+    <span>{{ menuOpen ? 'CLOSE' : 'MENU' }}</span><i [class]="menuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+  </button>
+</div>
+<button class="sidebar-backdrop" [class.visible]="menuOpen" type="button" (click)="closeMenu()" [attr.aria-hidden]="!menuOpen" [attr.tabindex]="menuOpen ? 0 : -1" aria-label="Close sidebar"></button>
+<header class="site-header" id="site-sidebar" [class.is-open]="menuOpen" [class.desktop-hidden]="!desktopSidebarOpen">
+  <button class="sidebar-collapse" type="button" (click)="desktopSidebarToggle.emit()" aria-label="Close sidebar" title="Close sidebar">
+    <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+  </button>
+  <div class="sidebar-brand">
+    <a class="brand" href="#home" (click)="navigateTo('home')" aria-label="SK Unisex Saloon home">
+      <img class="brand-logo" src="/logo.png" alt="SK Unisex Saloon" />
+      <span class="brand-name">SK <b>UNISEX SALOON</b></span>
+    </a>
+    <span class="brand-caption">BEAUTY · CRAFT · CONFIDENCE</span>
+  </div>
+  <div class="sidebar-location"><span class="location-dot"></span> PUNE, MAHARASHTRA</div>
+  <nav class="nav-menu" id="primary-menu" aria-label="Main navigation">
+    <span class="nav-label">THE SALON</span>
+    <a href="#home" (click)="navigateTo('home')" [class.active]="activeSection === 'home'"><i class="fa-solid fa-house"></i><span>Home</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#about" (click)="navigateTo('about')" [class.active]="activeSection === 'about'"><i class="fa-regular fa-heart"></i><span>About us</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#services" (click)="navigateTo('services')" [class.active]="activeSection === 'services'"><i class="fa-solid fa-scissors"></i><span>Services</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#branches" (click)="navigateTo('branches')" [class.active]="activeSection === 'branches'"><i class="fa-solid fa-location-dot"></i><span>Our branches</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#gallery" (click)="navigateTo('gallery')" [class.active]="activeSection === 'gallery'"><i class="fa-regular fa-images"></i><span>Gallery</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#team" (click)="navigateTo('team')" [class.active]="activeSection === 'team'"><i class="fa-solid fa-user-group"></i><span>Our team</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a href="#contact" (click)="navigateTo('contact')" [class.active]="activeSection === 'contact'"><i class="fa-regular fa-envelope"></i><span>Contact</span><i class="fa-solid fa-arrow-right nav-arrow"></i></a>
+    <a class="nav-book" href="#booking" (click)="navigateTo('booking')"><span>Book an appointment</span><i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <span class="sidebar-rule"></span>
+    <span class="sidebar-hours">A LITTLE TIME<br />JUST FOR YOU</span>
+    <a class="nav-book" href="#booking" (click)="navigateTo('booking')"><span>Book an appointment</span><i class="fa-solid fa-arrow-right"></i></a>
+    <div class="sidebar-socials"><a href="#contact" aria-label="Instagram placeholder"><i class="fa-brands fa-instagram"></i></a><a href="#contact" aria-label="Facebook placeholder"><i class="fa-brands fa-facebook-f"></i></a><a href="#contact" aria-label="WhatsApp placeholder"><i class="fa-brands fa-whatsapp"></i></a></div>
+    <small>THREE LOCATIONS · ONE WELCOME</small>
+  </div>
+</header>

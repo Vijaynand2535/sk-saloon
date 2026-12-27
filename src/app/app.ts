@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SiteHeaderComponent } from './components/site-header/site-header.component';
+import { SiteFooterComponent } from './components/site-footer/site-footer.component';
 
 @Component({
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('sk-saloon');
+  sidebarOpen = false;
 }
